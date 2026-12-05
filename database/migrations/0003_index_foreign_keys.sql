@@ -1,0 +1,21 @@
+-- Cover foreign-key columns used in joins and cascading deletes.
+CREATE INDEX IF NOT EXISTS audit_logs_actor_user_idx ON public.audit_logs(actor_user_id);
+CREATE INDEX IF NOT EXISTS characters_visual_reference_asset_idx ON public.characters(visual_reference_asset_id);
+CREATE INDEX IF NOT EXISTS credit_transactions_created_by_idx ON public.credit_transactions(created_by);
+CREATE INDEX IF NOT EXISTS credit_transactions_generation_job_idx ON public.credit_transactions(generation_job_id);
+CREATE INDEX IF NOT EXISTS film_projects_created_by_idx ON public.film_projects(created_by);
+CREATE INDEX IF NOT EXISTS generation_jobs_model_idx ON public.generation_jobs(model_id);
+CREATE INDEX IF NOT EXISTS generation_jobs_project_idx ON public.generation_jobs(project_id);
+CREATE INDEX IF NOT EXISTS generation_jobs_requested_by_idx ON public.generation_jobs(requested_by);
+CREATE INDEX IF NOT EXISTS generation_jobs_scene_idx ON public.generation_jobs(scene_id);
+CREATE INDEX IF NOT EXISTS generation_jobs_shot_idx ON public.generation_jobs(shot_id);
+CREATE INDEX IF NOT EXISTS media_assets_created_by_idx ON public.media_assets(created_by);
+CREATE INDEX IF NOT EXISTS media_assets_project_idx ON public.media_assets(project_id);
+CREATE INDEX IF NOT EXISTS media_assets_scene_idx ON public.media_assets(scene_id);
+CREATE INDEX IF NOT EXISTS media_assets_shot_idx ON public.media_assets(shot_id);
+CREATE INDEX IF NOT EXISTS media_assets_workspace_idx ON public.media_assets(workspace_id);
+CREATE INDEX IF NOT EXISTS scenes_script_idx ON public.scenes(script_id);
+CREATE INDEX IF NOT EXISTS scripts_created_by_idx ON public.scripts(created_by);
+CREATE INDEX IF NOT EXISTS voice_consents_asset_idx ON public.voice_consents(consent_asset_id);
+CREATE INDEX IF NOT EXISTS voice_consents_workspace_idx ON public.voice_consents(workspace_id);
+CREATE INDEX IF NOT EXISTS workspace_members_user_idx ON public.workspace_members(user_id);
