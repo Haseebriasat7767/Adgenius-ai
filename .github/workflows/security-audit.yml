@@ -1,0 +1,40 @@
+name: Dependency and secret hygiene
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  schedule:
+    - cron: "41 4 * * 1"
+
+permissions:
+  contents: read
+
+jobs:
+  dependency-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install web dependencies
+        run: npm install
+      - name: Audit npm dependencies
+        run: npm audit --audit-level=high
+      - name: Install API dependencies
+        run: python -m pip install --upgrade pip pip-audit
+      - name: Audit Python dependencies
+        run: pip-audit -r apps/api/requirements.txt
+      - name: Check tracked files for likely credential patterns
+        shell: bash
+        run: |
+          set -euo pipefail
+          if git grep -nEI '(service_role|sb_secret|sk_live_[A-Za-z0-9]{16,}|-----BEGIN (RSA |EC |OPENSSH )?PRIVATE KEY-----|postgres(ql)?://[^[:space:]]+:[^[:space:]@]+@)' -- ':!*.md' ':!*.example' ; then
+            echo "Potential credential pattern found. Review the match without printing or sharing secret values."
+            exit 1
+          fi
