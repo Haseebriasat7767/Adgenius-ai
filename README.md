@@ -44,7 +44,7 @@ Copy `apps/web/.env.example` to `apps/web/.env.local` (or configure the same var
 
 ## Run the API
 
-Requirements: Python 3.11+ and PostgreSQL 15+ with migrations `0001_film_studio_core.sql` through `0007_workspace_wallet_insert.sql` applied.
+Requirements: Python 3.11+ and PostgreSQL 15+ with migrations `0001_film_studio_core.sql` through `0008_qualify_tenant_rls_columns.sql` applied.
 
 ```bash
 cd apps/api
@@ -71,6 +71,7 @@ See:
 - Workspace owner index: database/migrations/0005_index_workspace_owner.sql
 - Workspace membership RLS correction: database/migrations/0006_workspace_members_rls_fix.sql
 - Initial workspace wallet policy: database/migrations/0007_workspace_wallet_insert.sql
+- Fully qualified tenant RLS predicates: database/migrations/0008_qualify_tenant_rls_columns.sql
 - Architecture: docs/ARCHITECTURE.md
 - Database design: docs/DATABASE.md
 - Video model specification: docs/VIDEO-MODEL.md
