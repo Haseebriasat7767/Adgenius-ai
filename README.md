@@ -16,7 +16,7 @@ AdGenius AI is designed to help creators produce short films, episodes, and feat
 
 ## Current development status
 
-The repository contains the first web Film Studio frontend and a FastAPI backend foundation. A dedicated Supabase PostgreSQL project has been created in the Mumbai region on the Free plan. The core schema, tenant-isolation RLS policies, and foreign-key indexes have been applied and checked. Supabase Auth settings, server database credentials, and live API hosting are not yet configured. The frontend still creates temporary browser-session drafts and is not yet connected to persistent API endpoints.
+The repository contains a Next.js Film Studio frontend and a FastAPI backend foundation. A dedicated Supabase PostgreSQL project has been created in the Mumbai region on the Free plan. The core schema, tenant-isolation RLS policies, Auth-user profile trigger, and indexes have been applied. The frontend now includes Supabase email/password signup and login, first-workspace onboarding, and database-backed workspace/project creation. The FastAPI service is not yet deployed; the first frontend milestone uses Supabase's publishable client key and RLS-protected Data API directly.
 
 **Video generation is not available.** The original AdGenius video model has not been trained or validated. No generated media is simulated or presented as real output.
 
@@ -40,11 +40,11 @@ npm install
 npm run dev
 ```
 
-Open http://localhost:3000.
+Copy `apps/web/.env.example` to `apps/web/.env.local` (or configure the same variables in your hosting provider), then open http://localhost:3000. The publishable key is designed for browser use; never put a database password, service-role key, or secret key in a `NEXT_PUBLIC_` variable.
 
 ## Run the API
 
-Requirements: Python 3.11+ and PostgreSQL 15+ with migrations `0001_film_studio_core.sql`, `0002_tenant_rls_security.sql`, and `0003_index_foreign_keys.sql` applied.
+Requirements: Python 3.11+ and PostgreSQL 15+ with migrations `0001_film_studio_core.sql` through `0007_workspace_wallet_insert.sql` applied.
 
 ```bash
 cd apps/api
@@ -67,6 +67,10 @@ See:
 - Core schema: database/migrations/0001_film_studio_core.sql
 - Tenant isolation and RLS: database/migrations/0002_tenant_rls_security.sql
 - Foreign-key indexes: database/migrations/0003_index_foreign_keys.sql
+- Auth user profile trigger: database/migrations/0004_auth_user_profile_provisioning.sql
+- Workspace owner index: database/migrations/0005_index_workspace_owner.sql
+- Workspace membership RLS correction: database/migrations/0006_workspace_members_rls_fix.sql
+- Initial workspace wallet policy: database/migrations/0007_workspace_wallet_insert.sql
 - Architecture: docs/ARCHITECTURE.md
 - Database design: docs/DATABASE.md
 - Video model specification: docs/VIDEO-MODEL.md
@@ -75,9 +79,9 @@ See:
 
 ## Important production gaps
 
-Before a public launch, the project still needs Supabase Auth configuration and a real signup/login flow, server-side PostgreSQL credentials, frontend-to-API integration, persistent project/script/scene/shot editing, automated tests, deployment configuration, private media storage, transactional credit reserve/commit/release functions, billing, and operational monitoring.
+Before a public launch, the project still needs end-to-end authenticated-user tests, API hosting and server-side database credentials, password-reset and production email-delivery configuration, persistent script/character/scene/shot editors, private media storage, transactional credit reserve/commit/release functions, billing, and operational monitoring.
 
-The API enforces workspace membership for project operations. RLS is enabled on all 16 application tables; policy expressions and Supabase advisors have been checked. End-to-end authenticated-user policy tests are still pending.
+The browser app uses the Supabase publishable key only; row access is controlled by RLS. RLS is enabled on all 16 application tables. Supabase security advisor returned no findings; performance advisor's remaining INFO-level finding is an unused-index report on a new, low-traffic schema, while the missing workspace-owner index was added. End-to-end authenticated-user policy tests are still pending.
 
 ## Non-goals for the first release
 
