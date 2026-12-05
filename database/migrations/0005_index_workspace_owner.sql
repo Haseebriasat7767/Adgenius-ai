@@ -1,0 +1,1 @@
+CREATE INDEX IF NOT EXISTS workspaces_owner_user_idx ON public.workspaces(owner_user_id);
