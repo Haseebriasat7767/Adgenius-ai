@@ -16,7 +16,7 @@ AdGenius AI is designed to help creators produce short films, episodes, and feat
 
 ## Current development status
 
-The repository now contains the first web Film Studio frontend and a FastAPI backend foundation. The dashboard supports creating and searching temporary project drafts; the API contains authenticated workspace and project endpoints. Neither authentication nor PostgreSQL is configured for a live deployment yet. The frontend does not yet persist projects through the API.
+The repository contains the first web Film Studio frontend and a FastAPI backend foundation. A dedicated Supabase PostgreSQL project has been created in the Mumbai region on the Free plan. The core schema, tenant-isolation RLS policies, and foreign-key indexes have been applied and checked. Supabase Auth settings, server database credentials, and live API hosting are not yet configured. The frontend still creates temporary browser-session drafts and is not yet connected to persistent API endpoints.
 
 **Video generation is not available.** The original AdGenius video model has not been trained or validated. No generated media is simulated or presented as real output.
 
@@ -44,7 +44,7 @@ Open http://localhost:3000.
 
 ## Run the API
 
-Requirements: Python 3.11+ and PostgreSQL 15+ with `database/migrations/0001_film_studio_core.sql` applied.
+Requirements: Python 3.11+ and PostgreSQL 15+ with migrations `0001_film_studio_core.sql`, `0002_tenant_rls_security.sql`, and `0003_index_foreign_keys.sql` applied.
 
 ```bash
 cd apps/api
@@ -55,7 +55,7 @@ cp .env.example .env
 uvicorn app.main:app --reload --port 8000
 ```
 
-Configure the server-side database URL and trusted JWT JWKS/issuer values in `apps/api/.env`. The API currently supports a Supabase Auth-compatible JWT/JWKS configuration; this does not mean an auth or database project has already been connected.
+Configure the server-side database URL and trusted JWT JWKS/issuer values in `apps/api/.env`. AdGenius AI's Supabase Auth issuer/JWKS endpoints are prefilled in `.env.example`; the database password must be obtained from the project owner dashboard and stored only in the API host's secret environment.
 
 See:
 - Web setup: docs/WEB-APP-SETUP.md
@@ -65,6 +65,8 @@ See:
 ## Database and model foundations
 
 - Core schema: database/migrations/0001_film_studio_core.sql
+- Tenant isolation and RLS: database/migrations/0002_tenant_rls_security.sql
+- Foreign-key indexes: database/migrations/0003_index_foreign_keys.sql
 - Architecture: docs/ARCHITECTURE.md
 - Database design: docs/DATABASE.md
 - Video model specification: docs/VIDEO-MODEL.md
@@ -73,9 +75,9 @@ See:
 
 ## Important production gaps
 
-Before a public launch, the project still needs configured authentication and PostgreSQL credentials, production tenant isolation/RLS and database grants, frontend-to-API integration, persistent project/script/scene/shot editing, automated tests, deployment configuration, private media storage, billing/credits, and operational monitoring.
+Before a public launch, the project still needs Supabase Auth configuration and a real signup/login flow, server-side PostgreSQL credentials, frontend-to-API integration, persistent project/script/scene/shot editing, automated tests, deployment configuration, private media storage, transactional credit reserve/commit/release functions, billing, and operational monitoring.
 
-The API enforces workspace membership for project operations. Production database permissions and tenant-isolation policies must still be reviewed and applied before launch.
+The API enforces workspace membership for project operations. RLS is enabled on all 16 application tables; policy expressions and Supabase advisors have been checked. End-to-end authenticated-user policy tests are still pending.
 
 ## Non-goals for the first release
 
