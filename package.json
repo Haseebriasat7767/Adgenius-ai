@@ -1,0 +1,11 @@
+{
+  "name": "adgenius-ai",
+  "private": true,
+  "version": "0.1.0",
+  "workspaces": ["apps/web"],
+  "scripts": {
+    "dev": "npm run dev --workspace @adgenius/web",
+    "build": "npm run build --workspace @adgenius/web",
+    "lint": "npm run lint --workspace @adgenius/web"
+  }
+}
