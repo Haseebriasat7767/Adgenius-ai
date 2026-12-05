@@ -3,7 +3,8 @@
   "services": {
     "api": {
       "root": "apps/api",
-      "framework": "fastapi"
+      "framework": "fastapi",
+      "entrypoint": "app.main:app"
     },
     "web": {
       "root": "apps/web",
@@ -12,7 +13,13 @@
   },
   "rewrites": [
     {
-      "source": "/api/(.*)",
+      "source": "/health",
+      "destination": {
+        "service": "api"
+      }
+    },
+    {
+      "source": "/v1/(.*)",
       "destination": {
         "service": "api"
       }
